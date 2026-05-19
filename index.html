@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COTP Sales Reference | The Chocolate on the Pillow Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cotp-pink: #FAB5AB;
+            --cotp-pink-light: #FDE8E4;
+            --cotp-pink-dark: #E89487;
+            --cotp-dark: #141414;
+            --cotp-gray: #494949;
+            --cotp-light: #FAFAFA;
+            --cotp-accent: #264AE5;
+            --cotp-accent-light: #E8ECFE;
+            --status-active: #D8F3DC;
+            --status-active-text: #1B4332;
+            --status-option: #FFF3CD;
+            --status-option-text: #856404;
+            --status-inactive: #F8D7DA;
+            --status-inactive-text: #721C24;
+            --status-new: #D1ECF1;
+            --status-new-text: #0C5460;
+            --shadow: 0 2px 8px rgba(20,20,20,0.08);
+            --shadow-hover: 0 4px 16px rgba(20,20,20,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--cotp-light);
+            color: var(--cotp-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--cotp-pink) 0%, var(--cotp-pink-dark) 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo img {
+            height: 40px;
+            width: auto;
+            filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+        }
+        .logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .logo-text small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 0.25rem;
+            background: rgba(255,255,255,0.25);
+            padding: 0.25rem;
+            border-radius: var(--radius-sm);
+            backdrop-filter: blur(8px);
+        }
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--cotp-dark);
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.4); }
+        .nav-btn.active {
+            background: white;
+            color: var(--cotp-dark);
+            box-shadow: var(--shadow);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.75rem;
+            border: 2px solid #E8E8E8;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--cotp-pink-dark);
+            box-shadow: 0 0 0 3px var(--cotp-pink-light);
+        }
+        .search-bar::before {
+            content: "🔍";
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        /* Section */
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+        .card:hover { box-shadow: var(--shadow-hover); }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Dashboard Grid */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .dash-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid var(--cotp-pink);
+        }
+        .dash-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .dash-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .dash-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .dash-card p {
+            font-size: 0.85rem;
+            color: var(--cotp-gray);
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .stat-box .number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--cotp-accent);
+        }
+        .stat-box .label {
+            font-size: 0.8rem;
+            color: var(--cotp-gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+        .badge-active { background: var(--status-active); color: var(--status-active-text); }
+        .badge-option { background: var(--status-option); color: var(--status-option-text); }
+        .badge-inactive { background: var(--status-inactive); color: var(--status-inactive-text); }
+        .badge-new { background: var(--status-new); color: var(--status-new-text); }
+
+        /* Table Styles */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            background: white;
+            box-shadow: var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            background: var(--cotp-dark);
+            color: white;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+        th:hover { background: var(--cotp-gray); }
+        th .sort-icon { margin-left: 0.25rem; opacity: 0.5; font-size: 0.7rem; }
+        td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid #F0F0F0;
+        }
+        tr:hover td { background: var(--cotp-pink-light); }
+        tr:last-child td { border-bottom: none; }
+
+        /* Filter Chips */
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-chip {
+            padding: 0.375rem 0.875rem;
+            border-radius: 100px;
+            border: 1.5px solid #E8E8E8;
+            background: white;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .filter-chip:hover { border-color: var(--cotp-pink-dark); }
+        .filter-chip.active {
+            background: var(--cotp-pink);
+            border-color: var(--cotp-pink);
+            color: var(--cotp-dark);
+        }
+
+        /* Process Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--cotp-pink), var(--cotp-pink-dark));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -1.85rem;
+            top: 1.25rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--cotp-pink-dark);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--cotp-pink);
+        }
+        .timeline-item .step-num {
+            display: inline-block;
+            background: var(--cotp-pink);
+            color: var(--cotp-dark);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+        .timeline-item .step-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .timeline-item .step-meta {
+            font-size: 0.8rem;
+            color: var(--cotp-gray);
+            margin-top: 0.25rem;
+        }
+        .timeline-item .checklist {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #E8E8E8;
+            font-size: 0.85rem;
+            color: var(--cotp-gray);
+        }
+
+        /* Process Group Header */
+        .proc-group {
+            background: var(--cotp-dark);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .proc-group:first-child { margin-top: 0; }
+
+        /* Glossary */
+        .gloss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1rem;
+        }
+        .gloss-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+        .gloss-card:hover { box-shadow: var(--shadow-hover); }
+        .gloss-card .term {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--cotp-accent);
+            margin-bottom: 0.25rem;
+        }
+        .gloss-card .meaning {
+            font-size: 0.9rem;
+            color: var(--cotp-dark);
+            margin-bottom: 0.5rem;
+        }
+        .gloss-card .cat {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            background: var(--cotp-pink-light);
+            color: var(--cotp-pink-dark);
+        }
+        .gloss-card .hint {
+            font-size: 0.8rem;
+            color: var(--cotp-gray);
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .header { padding: 0.75rem 1rem; }
+            .nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .main { padding: 1rem; }
+            .dash-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .gloss-grid { grid-template-columns: 1fr; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 0.5rem; }
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--cotp-gray);
+        }
+        .no-results .icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F0F0F0; }
+        ::-webkit-scrollbar-thumb { background: var(--cotp-pink); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--cotp-pink-dark); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <img src="https://cotp.group/wp-content/themes/cotp/image/cotp-logo-black.svg" alt="COTP">
+                <div class="logo-text">
+                    SALES REFERENCE
+                    <small>The Chocolate on the Pillow Group</small>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="hotels">Hotels</button>
+                <button class="nav-btn" data-section="groups">Gruppen</button>
+                <button class="nav-btn" data-section="processes">Prozesse</button>
+                <button class="nav-btn" data-section="glossary">Glossar</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Search -->
+        <div class="search-bar">
+            <input type="text" id="globalSearch" placeholder="Suche nach Hotels, Codes, Begriffen...">
+        </div>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="number" id="statTotal">5</div>
+                    <div class="label">Hotels</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="statActive">2</div>
+                    <div class="label">Aktiv</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="statOption">1</div>
+                    <div class="label">Option</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="statGroups">4</div>
+                    <div class="label">Gruppen</div>
+                </div>
+            </div>
+            <div class="dash-grid">
+                <div class="dash-card" onclick="showSection('hotels')">
+                    <div class="icon">🏨</div>
+                    <h3>Hotels</h3>
+                    <p>Alle Hotels mit Codes, Standorten & Status</p>
+                </div>
+                <div class="dash-card" onclick="showSection('groups')">
+                    <div class="icon">👥</div>
+                    <h3>Gruppen</h3>
+                    <p>Hotelgruppen & Ketten-Übersicht</p>
+                </div>
+                <div class="dash-card" onclick="showSection('processes')">
+                    <div class="icon">🔄</div>
+                    <h3>Prozesse</h3>
+                    <p>LCR, FTP & Buchungsabläufe Schritt für Schritt</p>
+                </div>
+                <div class="dash-card" onclick="showSection('glossary')">
+                    <div class="icon">📖</div>
+                    <h3>Glossar</h3>
+                    <p>Abkürzungen & Begriffe erklärt</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hotels -->
+        <section id="hotels" class="section">
+            <div class="filter-bar">
+                <button class="filter-chip active" data-filter="all">Alle</button>
+                <button class="filter-chip" data-filter="AKTIV">Aktiv</button>
+                <button class="filter-chip" data-filter="OPTION">Option</button>
+                <button class="filter-chip" data-filter="INAKTIV">Inaktiv</button>
+                <button class="filter-chip" data-filter="NEU">Neu</button>
+            </div>
+            <div class="table-wrap">
+                <table id="hotelsTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('hotels', 0)">Code <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable('hotels', 1)">Hotelname <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable('hotels', 2)">Standort <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable('hotels', 3)">Gruppe <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable('hotels', 4)">Status <span class="sort-icon">↕</span></th>
+                            <th>Ansprechpartner</th>
+                            <th>Telefon</th>
+                            <th>E-Mail</th>
+                            <th onclick="sortTable('hotels', 8)">Zimmer <span class="sort-icon">↕</span></th>
+                            <th>Notizen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hotelsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Groups -->
+        <section id="groups" class="section">
+            <div class="table-wrap">
+                <table id="groupsTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('groups', 0)">Code <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable('groups', 1)">Gruppenname <span class="sort-icon">↕</span></th>
+                            <th>Kategorie</th>
+                            <th onclick="sortTable('groups', 3)">Hotels <span class="sort-icon">↕</span></th>
+                            <th>Hauptstandort</th>
+                            <th>Ansprechpartner</th>
+                            <th>Konditionen</th>
+                            <th>Notizen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="groupsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Processes -->
+        <section id="processes" class="section">
+            <div id="processesContent"></div>
+        </section>
+
+        <!-- Glossary -->
+        <section id="glossary" class="section">
+            <div class="filter-bar">
+                <button class="filter-chip active" data-gfilter="all">Alle</button>
+                <button class="filter-chip" data-gfilter="Preis">Preis</button>
+                <button class="filter-chip" data-gfilter="Prozess">Prozess</button>
+                <button class="filter-chip" data-gfilter="System">System</button>
+                <button class="filter-chip" data-gfilter="KPI">KPI</button>
+            </div>
+            <div class="gloss-grid" id="glossaryGrid"></div>
+        </section>
+    </main>
+
+    <script>
+        // ===== DATA =====
+        const hotels = [
+            { code: "COTP-001", name: "Hotel am Dom", city: "Köln", group: "COTP City", status: "AKTIV", contact: "Max Mustermann", phone: "+49 221 12345", email: "max@hotel.de", rooms: 120, notes: "Hauptkunde, LCR-Rate" },
+            { code: "COTP-002", name: "Rheinblick Hotel", city: "Köln", group: "COTP City", status: "OPTION", contact: "Anna Schmidt", phone: "+49 221 67890", email: "anna@rheinblick.de", rooms: 85, notes: "Option bis 30.06." },
+            { code: "COTP-003", name: "Schlosshotel Burg", city: "Bonn", group: "COTP Premium", status: "NEU", contact: "Klaus Weber", phone: "+49 228 11111", email: "klaus@schloss.de", rooms: 45, notes: "Erstbesichtigung durchgeführt" },
+            { code: "COTP-004", name: "Seaside Resort", city: "Düsseldorf", group: "COTP Resort", status: "INAKTIV", contact: "Lisa Müller", phone: "+49 211 22222", email: "lisa@seaside.de", rooms: 200, notes: "Deal 2024 ausgelaufen" },
+            { code: "COTP-005", name: "Business Tower", city: "Frankfurt", group: "COTP Business", status: "AKTIV", contact: "Peter Klein", phone: "+49 69 33333", email: "peter@tower.de", rooms: 350, notes: "FTP-Rate, regelmäßige Gruppen" },
+        ];
+
+        const groups = [
+            { code: "COTP-CITY", name: "COTP City Hotels", category: "Midscale", hotels: 3, city: "Köln", contact: "Maria Braun", terms: "LCR -10%", notes: "Stadthotels im Zentrum" },
+            { code: "COTP-PREM", name: "COTP Premium", category: "Upscale", hotels: 2, city: "Bonn", contact: "Thomas Grün", terms: "LCR -15%, FTP", notes: "Boutique & Schlosshotels" },
+            { code: "COTP-RES", name: "COTP Resort", category: "Resort", hotels: 2, city: "Düsseldorf", contact: "Sarah Blau", terms: "FTP-Rate", notes: "Wellness & Freizeit" },
+            { code: "COTP-BUS", name: "COTP Business", category: "Business", hotels: 4, city: "Frankfurt", contact: "David Grau", terms: "Corporate Rate", notes: "Kongress & Tagung" },
+        ];
+
+        const processes = [
+            { name: "LCR", steps: [
+                { nr: "1", desc: "Anfrage vom Kunden erhalten (Datum notieren)", who: "Sales", system: "E-Mail / CRM", time: "1h", check: "Anfrage dokumentiert" },
+                { nr: "2", desc: "Verfügbarkeit im Hotel-System prüfen", who: "Sales", system: "PMS / Extranet", time: "30min", check: "Verfügbarkeit bestätigt" },
+                { nr: "3", desc: "Rate berechnen (LCR = Last Minute Rate)", who: "Revenue", system: "Excel / RMS", time: "1h", check: "Rate genehmigt" },
+                { nr: "4", desc: "Angebot an Kunden senden", who: "Sales", system: "E-Mail", time: "30min", check: "Angebot versendet" },
+                { nr: "5", desc: "Option setzen (meist 48-72h)", who: "Sales", system: "PMS", time: "15min", check: "Option im System" },
+                { nr: "6", desc: "Bestätigung oder Freigabe nach Option", who: "Sales", system: "PMS / E-Mail", time: "30min", check: "Buchung fixiert" },
+            ]},
+            { name: "FTP", steps: [
+                { nr: "1", desc: "Gruppenanfrage erhalten (Datum, Zimmerzahl, Budget)", who: "Sales", system: "E-Mail / CRM", time: "1h", check: "Anforderungen erfasst" },
+                { nr: "2", desc: "Hotel-Kontingent prüfen / blocken", who: "Sales", system: "PMS", time: "1h", check: "Kontingent reserviert" },
+                { nr: "3", desc: "Gruppenrate verhandeln (Fix Tour Price)", who: "Sales + Revenue", system: "Meeting", time: "2h", check: "Rate unterschrieben" },
+                { nr: "4", desc: "Vertrag erstellen & senden", who: "Sales", system: "Word / PDF", time: "2h", check: "Vertrag unterschrieben zurück" },
+                { nr: "5", desc: "Zimmerliste vom Kunden anfordern", who: "Sales", system: "E-Mail", time: "1h", check: "Namensliste erhalten" },
+                { nr: "6", desc: "Zimmer im System zuweisen & Bestätigung", who: "Operations", system: "PMS", time: "2h", check: "Zimmer zugewiesen" },
+            ]},
+            { name: "NEUKUNDE", steps: [
+                { nr: "1", desc: "Erstkontakt & Bedarfsermittlung", who: "Sales", system: "CRM", time: "1h", check: "Lead qualifiziert" },
+                { nr: "2", desc: "Site Inspection / Virtueller Rundgang", who: "Sales", system: "Video / Vor-Ort", time: "3h", check: "Hotel besichtigt" },
+                { nr: "3", desc: "Erstangebot erstellen", who: "Sales", system: "Excel", time: "2h", check: "Angebot versendet" },
+                { nr: "4", desc: "Follow-up & Verhandlung", who: "Sales", system: "Telefon / E-Mail", time: "1h", check: "Feedback erhalten" },
+                { nr: "5", desc: "Vertrag abschließen", who: "Sales", system: "Vertrag", time: "2h", check: "Vertrag unterschrieben" },
+            ]},
+        ];
+
+        const glossary = [
+            { term: "LCR", meaning: "Last Minute Rate / Last Call Rate", cat: "Preis", hint: "Sonderrate für kurzfristige Buchungen" },
+            { term: "FTP", meaning: "Fix Tour Price / Gruppenrate", cat: "Preis", hint: "Pauschalpreis für Gruppenbuchungen" },
+            { term: "PMS", meaning: "Property Management System", cat: "System", hint: "Hotelmanagement-Software (z.B. Opera, Protel)" },
+            { term: "RMS", meaning: "Revenue Management System", cat: "System", hint: "Tool zur Optimierung von Zimmerpreisen" },
+            { term: "BAR", meaning: "Best Available Rate", cat: "Preis", hint: "Standard-Tagesrate ohne Einschränkungen" },
+            { term: "NR", meaning: "Non-Refundable", cat: "Kondition", hint: "Nicht erstattbar, günstiger als flexibler Tarif" },
+            { term: "Option", meaning: "Zimmer-Kontingent vorreserviert", cat: "Prozess", hint: "Meist 48-72h gültig, dann Freigabe" },
+            { term: "Kontingent", meaning: "Gebuchter Zimmer-Block", cat: "Prozess", hint: "Feste Anzahl Zimmer für bestimmten Zeitraum" },
+            { term: "Allotment", meaning: "Zimmerkontingent für Veranstalter", cat: "Prozess", hint: "Gleichbedeutend mit Kontingent" },
+            { term: "Release", meaning: "Freigabe / Rückgabe", cat: "Prozess", hint: "Nicht gebuchte Option-Zimmer gehen zurück an Hotel" },
+            { term: "Cut-off", meaning: "Stichtag für Namenslisten", cat: "Prozess", hint: "Letzter Tag, an dem Namensliste änderbar" },
+            { term: "Attrition", meaning: "Leerstand bei Gruppenbuchung", cat: "Kondition", hint: "Strafe wenn weniger Zimmer genutzt" },
+            { term: "Site Inspection", meaning: "Hotelbesichtigung", cat: "Sales", hint: "Vor-Ort-Termin mit potenziellem Kunden" },
+            { term: "FAM Trip", meaning: "Familiarization Trip", cat: "Marketing", hint: "Kostenlose Reise für Reisebüros/Agenturen" },
+            { term: "GDS", meaning: "Global Distribution System", cat: "Vertrieb", hint: "Amadeus, Sabre, Galileo für Reisebüros" },
+            { term: "OTA", meaning: "Online Travel Agency", cat: "Vertrieb", hint: "Booking.com, Expedia, HRS" },
+            { term: "FIT", meaning: "Free Independent Traveler", cat: "Gasttyp", hint: "Einzelreisender, nicht Gruppe" },
+            { term: "MICE", meaning: "Meetings, Incentives, Conventions, Events", cat: "Segment", hint: "Geschäftsreise-Segment" },
+            { term: "ADR", meaning: "Average Daily Rate", cat: "KPI", hint: "Durchschnittlicher Zimmerpreis pro Nacht" },
+            { term: "RevPAR", meaning: "Revenue per Available Room", cat: "KPI", hint: "Umsatz pro verfügbarem Zimmer" },
+            { term: "Pickup", meaning: "Neue Buchungen im Zeitraum", cat: "KPI", hint: "Zeigt Nachfrage-Entwicklung" },
+        ];
+
+        // ===== STATE =====
+        let currentSection = 'dashboard';
+        let sortDir = {};
+        let hotelFilter = 'all';
+        let glossFilter = 'all';
+
+        // ===== NAVIGATION =====
+        function showSection(name) {
+            currentSection = name;
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === name));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => showSection(btn.dataset.section));
+        });
+
+        // ===== RENDER =====
+        function getStatusBadge(status) {
+            const map = { AKTIV: 'badge-active', OPTION: 'badge-option', INAKTIV: 'badge-inactive', NEU: 'badge-new' };
+            return `<span class="badge ${map[status] || ''}">${status}</span>`;
+        }
+
+        function renderHotels(filter = 'all', search = '') {
+            const tbody = document.getElementById('hotelsBody');
+            let filtered = hotels;
+            if (filter !== 'all') filtered = filtered.filter(h => h.status === filter);
+            if (search) {
+                const s = search.toLowerCase();
+                filtered = filtered.filter(h =>
+                    h.code.toLowerCase().includes(s) ||
+                    h.name.toLowerCase().includes(s) ||
+                    h.city.toLowerCase().includes(s) ||
+                    h.group.toLowerCase().includes(s) ||
+                    h.contact.toLowerCase().includes(s)
+                );
+            }
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10"><div class="no-results"><div class="icon">🔍</div>Keine Hotels gefunden</div></td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map(h => `
+                <tr>
+                    <td><strong>${h.code}</strong></td>
+                    <td>${h.name}</td>
+                    <td>${h.city}</td>
+                    <td>${h.group}</td>
+                    <td>${getStatusBadge(h.status)}</td>
+                    <td>${h.contact}</td>
+                    <td><a href="tel:${h.phone}">${h.phone}</a></td>
+                    <td><a href="mailto:${h.email}">${h.email}</a></td>
+                    <td>${h.rooms}</td>
+                    <td>${h.notes}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderGroups(search = '') {
+            const tbody = document.getElementById('groupsBody');
+            let filtered = groups;
+            if (search) {
+                const s = search.toLowerCase();
+                filtered = filtered.filter(g =>
+                    g.code.toLowerCase().includes(s) ||
+                    g.name.toLowerCase().includes(s) ||
+                    g.city.toLowerCase().includes(s)
+                );
+            }
+            tbody.innerHTML = filtered.map(g => `
+                <tr>
+                    <td><strong>${g.code}</strong></td>
+                    <td>${g.name}</td>
+                    <td>${g.category}</td>
+                    <td>${g.hotels}</td>
+                    <td>${g.city}</td>
+                    <td>${g.contact}</td>
+                    <td>${g.terms}</td>
+                    <td>${g.notes}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderProcesses(search = '') {
+            const container = document.getElementById('processesContent');
+            let filtered = processes;
+            if (search) {
+                const s = search.toLowerCase();
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(s) ||
+                    p.steps.some(st => st.desc.toLowerCase().includes(s))
+                );
+            }
+            container.innerHTML = filtered.map(p => `
+                <div class="proc-group">
+                    <span>${p.name}</span>
+                    <span>${p.steps.length} Schritte</span>
+                </div>
+                <div class="timeline">
+                    ${p.steps.map(st => `
+                        <div class="timeline-item">
+                            <span class="step-num">${st.nr}</span>
+                            <span class="step-title">${st.desc}</span>
+                            <div class="step-meta">
+                                👤 ${st.who} &nbsp;|&nbsp; 💻 ${st.system} &nbsp;|&nbsp; ⏱️ ${st.time}
+                            </div>
+                            <div class="checklist">☐ ${st.check}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function renderGlossary(search = '') {
+            const grid = document.getElementById('glossaryGrid');
+            let filtered = glossary;
+            if (glossFilter !== 'all') filtered = filtered.filter(g => g.cat === glossFilter);
+            if (search) {
+                const s = search.toLowerCase();
+                filtered = filtered.filter(g =>
+                    g.term.toLowerCase().includes(s) ||
+                    g.meaning.toLowerCase().includes(s)
+                );
+            }
+            grid.innerHTML = filtered.map(g => `
+                <div class="gloss-card">
+                    <div class="term">${g.term}</div>
+                    <div class="meaning">${g.meaning}</div>
+                    <span class="cat">${g.cat}</span>
+                    <div class="hint">${g.hint}</div>
+                </div>
+            `).join('');
+        }
+
+        // ===== SORTING =====
+        function sortTable(type, colIndex) {
+            const key = type + colIndex;
+            sortDir[key] = sortDir[key] === 'asc' ? 'desc' : 'asc';
+            const dir = sortDir[key];
+            if (type === 'hotels') {
+                hotels.sort((a, b) => {
+                    const vals = [Object.values(a)[colIndex], Object.values(b)[colIndex]];
+                    if (typeof vals[0] === 'number') return dir === 'asc' ? vals[0] - vals[1] : vals[1] - vals[0];
+                    return dir === 'asc' ? String(vals[0]).localeCompare(String(vals[1])) : String(vals[1]).localeCompare(String(vals[0]));
+                });
+                renderHotels(hotelFilter, document.getElementById('globalSearch').value);
+            } else if (type === 'groups') {
+                groups.sort((a, b) => {
+                    const vals = [Object.values(a)[colIndex], Object.values(b)[colIndex]];
+                    if (typeof vals[0] === 'number') return dir === 'asc' ? vals[0] - vals[1] : vals[1] - vals[0];
+                    return dir === 'asc' ? String(vals[0]).localeCompare(String(vals[1])) : String(vals[1]).localeCompare(String(vals[0]));
+                });
+                renderGroups(document.getElementById('globalSearch').value);
+            }
+        }
+
+        // ===== FILTERS =====
+        document.querySelectorAll('.filter-chip[data-filter]').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip[data-filter]').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                hotelFilter = chip.dataset.filter;
+                renderHotels(hotelFilter, document.getElementById('globalSearch').value);
+            });
+        });
+
+        document.querySelectorAll('.filter-chip[data-gfilter]').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip[data-gfilter]').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                glossFilter = chip.dataset.gfilter;
+                renderGlossary(document.getElementById('globalSearch').value);
+            });
+        });
+
+        // ===== SEARCH =====
+        document.getElementById('globalSearch').addEventListener('input', (e) => {
+            const val = e.target.value;
+            renderHotels(hotelFilter, val);
+            renderGroups(val);
+            renderProcesses(val);
+            renderGlossary(val);
+        });
+
+        // ===== INIT =====
+        renderHotels();
+        renderGroups();
+        renderProcesses();
+        renderGlossary();
+    </script>
+</body>
+</html>
